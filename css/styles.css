@@ -222,23 +222,88 @@ h1, h2, h3 {
    TIMELINE
 ======================================== */
 
-.timeline-list {
-    max-width: 550px;
-    margin: 3rem auto;
-    text-align: left;
+.timeline-page {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
 }
 
+.timeline-page h1 {
+    margin-bottom: 1rem;
+}
+
+.timeline-intro {
+    max-width: 550px;
+    margin: 0 auto;
+    color: #766c64;
+    font-size: 1rem;
+}
+
+.timeline-list {
+    max-width: 650px;
+    margin: 4rem auto 2rem;
+    text-align: left;
+    position: relative;
+}
+
+/* Vertical connecting line */
+.timeline-list::before {
+    content: "";
+    position: absolute;
+    left: 119px;
+    top: 12px;
+    bottom: 12px;
+    width: 1px;
+    background: var(--beige);
+}
+
+/* Individual events */
 .timeline-item {
     display: grid;
-    grid-template-columns: 110px 1fr;
-    gap: 2rem;
+    grid-template-columns: 100px 1fr;
+    gap: 40px;
 
-    padding: 1.5rem 0;
-    border-bottom: 1px solid var(--beige);
+    position: relative;
+    padding-bottom: 3rem;
 }
 
+/* Timeline dots */
+.timeline-item::before {
+    content: "";
+    position: absolute;
+
+    left: 112px;
+    top: 7px;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+    background: var(--accent);
+    border: none;
+}
+
+/* Event times */
 .time {
-    color: var(--accent);
+    color: var(--dark);
+    font-size: 0.95rem;
+    text-align: right;
+}
+
+/* Event descriptions */
+.timeline-content {
+    padding-left: 0;
+}
+
+.timeline-content h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.4rem;
+    color: var(--dark);
+}
+
+.timeline-content p {
+    font-size: 0.95rem;
+    color: #766c64;
+    line-height: 1.7;
 }
 
 
@@ -252,18 +317,54 @@ h1, h2, h3 {
     text-align: left;
 }
 
-details {
+/* Individual questions */
+.faq-list details {
     padding: 1.3rem 0;
     border-bottom: 1px solid var(--beige);
 }
 
-summary {
+/* Question heading */
+.faq-list summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
     cursor: pointer;
     font-size: 1.1rem;
+    color: var(--dark);
+
+    list-style: none;
 }
 
-details p {
-    padding-top: 1rem;
+/* Remove default browser arrow */
+.faq-list summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-list summary::marker {
+    content: "";
+}
+
+/* Custom green dropdown arrow */
+.faq-list summary::before {
+    content: "▸";
+    color: var(--accent);
+    font-size: 1.3rem;
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+/* Rotate arrow when opened */
+.faq-list details[open] summary::before {
+    transform: rotate(90deg);
+}
+
+/* FAQ answer */
+.faq-list details p {
+    padding: 1rem 0 0 27px;
+    color: #766c64;
+    line-height: 1.7;
+    font-size: 0.95rem;
 }
 
 
@@ -291,6 +392,39 @@ footer {
 
     background-color: var(--accent);
     color: var(--background);
+    transition: 0.3s ease;
+}
+
+.link-button:hover {
+    background-color: var(--dark);
+}
+
+
+/* ========================================
+   MAP SECTION
+======================================== */
+
+.map-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+
+    width: 100%;
+    max-width: 650px;
+    margin: 2rem auto;
+}
+
+.map-section .link-button {
+    margin: 0;
+}
+
+.map-section iframe {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    height: 450px;
+    border: 0;
 }
 
 
@@ -444,17 +578,56 @@ main.section h1 {
         margin-bottom: 1.5rem;
     }
 
-    /* Timeline */
-    .timeline-list {
+    /* Map */
+    .map-section {
         width: 100%;
         margin: 2rem auto;
+        gap: 15px;
+    }
+
+    .map-section iframe {
+        width: 100%;
+        height: 350px;
+    }
+
+    /* Timeline */
+    .timeline-page {
+        padding-top: 2.5rem;
+        padding-bottom: 3rem;
+    }
+
+    .timeline-list {
+        width: 100%;
+        margin: 3rem auto 1rem;
+    }
+
+    .timeline-list::before {
+        left: 88px;
     }
 
     .timeline-item {
-        grid-template-columns: 80px 1fr;
-        gap: 1rem;
-        padding: 1.3rem 0;
+        grid-template-columns: 68px 1fr;
+        gap: 40px;
+        padding-bottom: 2.5rem;
         font-size: 0.9rem;
+    }
+
+    .timeline-item::before {
+        left: 81px;
+        width: 8px;
+        height: 8px;
+    }
+
+    .time {
+        font-size: 0.8rem;
+    }
+
+    .timeline-content h3 {
+        font-size: 1.05rem;
+    }
+
+    .timeline-content p {
+        font-size: 0.85rem;
     }
 
     /* FAQs */
@@ -463,17 +636,18 @@ main.section h1 {
         margin: 2rem auto;
     }
 
-    details {
+    .faq-list details {
         padding: 1.2rem 0;
     }
 
-    summary {
+    .faq-list summary {
         font-size: 1rem;
-        padding: 0.4rem 0;
+        gap: 10px;
     }
 
-    details p {
-        padding-top: 0.8rem;
+    .faq-list details p {
+        padding: 0.8rem 0 0 25px;
+        font-size: 0.9rem;
     }
 
     /* Footer */
